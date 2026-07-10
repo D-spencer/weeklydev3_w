@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CIMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h2>CIMS ADMIN</h2>
+
+    </div>
+
+    <nav>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/incidents">Manage Incidents</a>
+
+        <a href="/logout">Logout</a>
+
+    </nav>
+
+</header>
+
+
+<section class="page-banner">
+
+    <h1>Administrator Dashboard</h1>
+
+    <p>
+
+        Monitor incident reports and manage community safety.
+
+    </p>
+
+</section>
+
+
+<section class="dashboard-cards">
+
+    <div class="dashboard-card">
+
+        <h2>{{ total }}</h2>
+
+        <p>Total Incidents</p>
+
+    </div>
+
+    <div class="dashboard-card pending">
+
+        <h2>{{ pending }}</h2>
+
+        <p>Pending</p>
+
+    </div>
+
+    <div class="dashboard-card investigating">
+
+        <h2>{{ investigating }}</h2>
+
+        <p>Investigating</p>
+
+    </div>
+
+    <div class="dashboard-card resolved">
+
+        <h2>{{ resolved }}</h2>
+
+        <p>Resolved</p>
+
+    </div>
+
+</section>
+
+
+<section class="quick-actions">
+
+    <h2>Quick Actions</h2>
+
+    <div class="action-buttons">
+
+        <a href="/incidents" class="btn-primary">
+
+            Manage Incidents
+
+        </a>
+
+        <a href="/report" class="btn-secondary">
+
+            Submit Test Report
+
+        </a>
+
+        <a href="/logout" class="btn-danger">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="admin-info">
+
+    <div class="info-card">
+
+        <h2>Administrator Responsibilities</h2>
+
+        <ul>
+
+            <li>Review newly submitted incidents.</li>
+
+            <li>Update incident status.</li>
+
+            <li>Delete duplicate or invalid reports.</li>
+
+            <li>Monitor incident statistics.</li>
+
+            <li>Support community emergency response.</li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+<p>
+
+© 2026 Community Incident Management System (CIMS)
+
+</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

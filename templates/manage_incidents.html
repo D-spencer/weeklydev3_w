@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Incidents | CIMS</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<h2>CIMS ADMIN</h2>
+</div>
+
+<nav>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/incidents">Manage Incidents</a>
+
+<a href="/logout">Logout</a>
+
+</nav>
+
+</header>
+
+<section class="page-banner">
+
+<h1>Manage Incidents</h1>
+
+<p>
+
+View, update and delete submitted incident reports.
+
+</p>
+
+</section>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Reporter</th>
+
+<th>Incident</th>
+
+<th>Priority</th>
+
+<th>Status</th>
+
+<th>Date</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for incident in incidents %}
+
+<tr>
+
+<td>{{ incident.id }}</td>
+
+<td>{{ incident.reporter_name }}</td>
+
+<td>{{ incident.incident_type }}</td>
+
+<td>{{ incident.priority }}</td>
+
+<td>{{ incident.status }}</td>
+
+<td>{{ incident.date_reported }}</td>
+
+<td>
+
+<a href="/update/{{ incident.id }}/Pending">
+Pending
+</a>
+
+|
+
+<a href="/update/{{ incident.id }}/Investigating">
+Investigating
+</a>
+
+|
+
+<a href="/update/{{ incident.id }}/Resolved">
+Resolved
+</a>
+
+|
+
+<a href="/delete/{{ incident.id }}"
+onclick="return confirm('Delete this incident?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 Community Incident Management System
+
+</p>
+
+</footer>
+
+</body>
+
+</html>

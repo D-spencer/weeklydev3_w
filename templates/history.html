@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint History | IRO</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h2>IRO</h2>
+    </div>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/about">About</a>
+
+        <a href="/submit">Submit Complaint</a>
+
+        <a href="/history">Complaint History</a>
+
+        <a href="/contact">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<section class="page-banner">
+
+    <h1>Complaint History</h1>
+
+    <p>View all submitted community complaints.</p>
+
+</section>
+
+
+<div class="table-container">
+
+{% if complaints %}
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Phone</th>
+
+<th>Location</th>
+
+<th>Category</th>
+
+<th>Status</th>
+
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for complaint in complaints %}
+
+<tr>
+
+<td>{{ complaint.id }}</td>
+
+<td>{{ complaint.fullname }}</td>
+
+<td>{{ complaint.phone }}</td>
+
+<td>{{ complaint.location }}</td>
+
+<td>{{ complaint.issue_type }}</td>
+
+<td>
+
+<span class="status">
+
+{{ complaint.status }}
+
+</span>
+
+</td>
+
+<td>{{ complaint.date_created }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty">
+
+<h2>No Complaints Yet</h2>
+
+<p>
+
+No complaint has been submitted.
+
+</p>
+
+<a href="/submit" class="btn">
+
+Submit Complaint
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<footer>
+
+<p>
+
+© 2026 IRO Community Complaint Portal
+
+</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
+
